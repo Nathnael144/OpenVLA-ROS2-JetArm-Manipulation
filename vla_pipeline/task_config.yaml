@@ -1,0 +1,23 @@
+task_name: jetarm_block_pick_place
+robot: hiwonder_jetarm_6dof
+camera_topic: /depth_cam/rgb/image_raw
+joint_topic: /joint_states
+instruction_topic: /vla/instruction
+action_topic: /vla/action
+output_dir: /tmp/jetarm_vla_dataset
+action_representation:
+  type: cartesian_delta_plus_gripper
+  fields:
+    - dx
+    - dy
+    - dz
+    - dpitch
+    - gripper
+recommended_collection:
+  hz: 5
+  num_initial_episodes: 10
+  target_episodes_for_first_finetune: 100
+first_tasks:
+  - pick the red block and place it in the left zone
+  - pick the blue block and place it in the center zone
+  - pick the green block and place it in the right zone

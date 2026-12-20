@@ -1,0 +1,25 @@
+{
+  "episode": {
+    "instruction": "string",
+    "success": "bool",
+    "num_steps": "int",
+    "steps": [
+      {
+        "step_index": "int",
+        "timestamp": "float",
+        "instruction": "string",
+        "image_path": "string",
+        "joint_state": {
+          "name": ["string"],
+          "position": ["float"],
+          "velocity": ["float"],
+          "effort": ["float"]
+        },
+        "action": {
+          "timestamp": "float",
+          "action_type": "string"
+        }
+      }
+    ]
+  }
+}
